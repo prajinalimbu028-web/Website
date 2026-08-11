@@ -1,6 +1,8 @@
 import { ProductsType } from "@/app/types";
 import Categories from "./categories";
 import ProductCard from "./productCard";
+import Link from "next/link";
+import Filter from "@/components/filter";
 
 //TEMPORARY 
 const products:ProductsType =[
@@ -14,7 +16,7 @@ const products:ProductsType =[
     sizes: ["6", "7", "8", "9", "10", "11", "12"],
     colors: ["blue"],
     images: {
-      blue: "/products/puma-speedcat-blue.jpg",
+      blue: "/products/puma.jpg",
     },
   },
 
@@ -26,11 +28,11 @@ const products:ProductsType =[
       "Made from breathable cotton with a regular fit, this T-shirt is perfect for casual wear or layering.",
     price: 1299,
     sizes: ["S", "M", "L", "XL", "XXL"],
-    colors: ["white", "black", "gray", "navy"],
+    colors: ["white", "black", "green", "navy"],
     images: {
       white: "/products/tshirt-white.jpg",
       black: "/products/tshirt-black.jpg",
-      gray: "/products/tshirt-gray.jpg",
+      green: "/products/tshirt-green.jpg",
       navy: "/products/tshirt-navy.jpg",
     },
   },
@@ -43,9 +45,9 @@ const products:ProductsType =[
       "Features a full-zip design, breathable fabric, and side pockets for comfort and convenience.",
     price: 8999,
     sizes: ["S", "M", "L", "XL", "XXL"],
-    colors: ["black"],
+    colors: ["navy"],
     images: {
-      black: "/products/adidas-jacket-black.jpg",
+      navy: "/products/adidas.jpg",
     },
   },
 
@@ -59,7 +61,7 @@ const products:ProductsType =[
     sizes: ["350ml"],
     colors: ["white"],
     images: {
-      white: "/products/mug-white.jpg",
+      white: "/products/mug.jpg",
     },
   },
 
@@ -71,9 +73,9 @@ const products:ProductsType =[
       "Includes Low, High, and Warm settings with a removable stoneware pot for easy cooking and cleaning.",
     price: 8499,
     sizes: ["7 Quart"],
-    colors: ["stainless steel"],
+    colors: ["stainlessSteel"],
     images: {
-      stainlessSteel: "/products/crockpot-stainless.jpg",
+      stainlessSteel: "/products/pot.jpg",
     },
   },
 
@@ -87,20 +89,27 @@ const products:ProductsType =[
     sizes: ["30", "32", "34", "36", "38", "40"],
     colors: ["indigo"],
     images: {
-      indigo: "/products/bowstons-jeans.jpg",
+      indigo: "/products/pants.jpg",
     },
   },
 ];
 
-const ProductList = () => {
+const ProductList = ({category, params}:{category:string, params: "homepage" | "products"}) => {
     return(
         <div className="w-full">
             <Categories />
+            {params === "products" && <Filter/>}
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-12">
                 {products.map(product=>(
                     <ProductCard key={product.id} product={product} />
                 ))}
             </div>
+            <Link 
+              href={category ? `/products/?category=${category}` : "/products"}
+              className="flex justify-end mt-4 underline text-sm text-gray-500"
+            >
+              View all products
+            </Link>
         </div>
     )
 }
