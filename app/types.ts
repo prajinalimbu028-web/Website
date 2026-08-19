@@ -1,4 +1,5 @@
 export type ProductType ={
+    category: string;
     id: number,
     name: string,
     shortDescription: string,

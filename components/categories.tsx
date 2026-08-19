@@ -61,7 +61,7 @@ const Categories = () => {
     const router = useRouter()
     const pathname = usePathname()
 
-    const selectedCategory = searchParams.get("category")
+    const selectedCategory = searchParams.get("category") || "all"
     // console.log(selectedCategory) 
 
     const handleChange = (value:string | null) =>{

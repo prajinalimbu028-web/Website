@@ -10,7 +10,11 @@ const Homepage = async ({
   return (
     <div className="">
       <div className="relative aspect-[3/1] mb-12">
-        <Image src="/featured.png" alt="Featured Product" fill />
+        <Image src="/featured.png" 
+          alt="Featured Product" 
+          fill 
+          className="object-contain"
+          />
       </div>
       <ProductList
         category={category}

@@ -3,6 +3,7 @@ import { ProductsType } from "@/app/types";
 export const products: ProductsType =[
   {
     id: 1,
+    category: "shoes",
     name: "PUMA Speedcat OG Sneakers - Blue",
     shortDescription: "Stylish suede sneakers with all-day comfort and a sporty look.",
     description:
@@ -17,6 +18,7 @@ export const products: ProductsType =[
 
   {
     id: 2,
+    category: "shirt",
     name: "Classic Cotton Crew Neck T-Shirt",
     shortDescription: "Soft cotton T-shirt for everyday comfort.",
     description:
@@ -34,6 +36,7 @@ export const products: ProductsType =[
 
   {
     id: 3,
+    category: "jackets",
     name: "Adidas Performance Zip-Up Jacket",
     shortDescription: "Lightweight jacket for sports and daily wear.",
     description:
@@ -48,6 +51,7 @@ export const products: ProductsType =[
 
   {
     id: 4,
+    category: "mug",
     name: "Ceramic Coffee Mug",
     shortDescription: "Durable ceramic mug for hot and cold drinks.",
     description:
@@ -62,6 +66,7 @@ export const products: ProductsType =[
 
   {
     id: 5,
+    category: "pot",
     name: "Crock-Pot 7-Quart Manual Slow Cooker",
     shortDescription: "Large-capacity slow cooker for family meals.",
     description:
@@ -76,6 +81,7 @@ export const products: ProductsType =[
 
   {
     id: 6,
+    category: "jeans",
     name: "Bowstons Raw Denim Jeans",
     shortDescription: "Classic raw denim jeans with a comfortable fit.",
     description:
